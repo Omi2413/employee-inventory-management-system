@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Employee | Enterprise{% endblock %}
+
+{% block heading %}Edit Employee{% endblock %}
+
+{% block content %}
+
+<div class="panel">
+
+    <h3>Edit Employee</h3>
+
+    <form
+        class="form-grid"
+        method="post"
+        action="{{ url_for('edit_employee', employee_id=employee.id) }}"
+    >
+
+        <input
+            name="name"
+            value="{{ employee.name }}"
+            placeholder="Full name"
+            required
+        >
+
+        <input
+            name="email"
+            type="email"
+            value="{{ employee.email }}"
+            placeholder="Email"
+            required
+        >
+
+        <input
+            name="department"
+            value="{{ employee.department }}"
+            placeholder="Department"
+            required
+        >
+
+        <input
+            name="role"
+            value="{{ employee.role }}"
+            placeholder="Role"
+            required
+        >
+
+        <input
+            name="phone"
+            value="{{ employee.phone or '' }}"
+            placeholder="Phone"
+        >
+        <button class="primary" type="submit">
+            Save Changes
+        </button>
+        <a
+            href="{{ url_for('employee_list') }}"
+            class="cancel"
+        >
+            Cancel
+        </a>
+    </form>
+</div>
+{% endblock %}

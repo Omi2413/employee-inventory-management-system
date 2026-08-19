@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Server Error | Enterprise{% endblock %}
+{% block heading %}Something Went Wrong{% endblock %}
+{% block content %}
+<div class="panel" style="text-align: center; padding: 60px 30px;">
+    <h2 style="font-size: 64px; margin: 0 0 10px;">500</h2>
+    <h3>Something went wrong on our side.</h3>
+    <p class="muted">
+        We couldn't complete your request right now.
+        Please try again.
+    </p>
+    <br>
+    <a
+        href="{{ url_for('dashboard') }}"
+        class="primary"
+        style="display: inline-block; text-decoration: none;"
+    >
+        ← Back to Dashboard
+    </a>
+</div>
+{% endblock %}

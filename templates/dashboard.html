@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Enterprise{% endblock %}
+
+{% block heading %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div>
+
+        <span class="eyebrow">
+            EMPLOYEE + INVENTORY MANAGEMENT
+        </span>
+
+        <h2>
+            Run your operations<br>
+            <span>with clarity.</span>
+        </h2>
+
+        <p>
+            A practical Python and MySQL management system
+            built for fast, reliable record keeping.
+        </p>
+
+    </div>
+
+    <div class="hero-badge">
+        EI
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<div class="stats">
+
+    <div class="stat">
+        <span>EMPLOYEES</span>
+
+        <strong>
+            {{ employees }}
+        </strong>
+
+        <small>
+            People in the system
+        </small>
+    </div>
+
+
+    <div class="stat">
+        <span>PRODUCT TYPES</span>
+
+        <strong>
+            {{ products }}
+        </strong>
+
+        <small>
+            Inventory records
+        </small>
+    </div>
+
+
+    <div class="stat">
+        <span>TOTAL STOCK</span>
+
+        <strong>
+            {{ stock }}
+        </strong>
+
+        <small>
+            Units available
+        </small>
+    </div>
+
+
+    <div class="stat">
+        <span>INVENTORY VALUE</span>
+
+        <strong>
+            ₹{{ "%.2f"|format(inventory_value) }}
+        </strong>
+
+        <small>
+            Total stock value
+        </small>
+    </div>
+
+
+    <div class="stat">
+
+        <span>LOW STOCK</span>
+
+        <strong
+            class="{% if low_stock > 0 %}warning-number{% endif %}"
+        >
+            {{ low_stock }}
+        </strong>
+
+        <small>
+            Items needing attention
+        </small>
+
+    </div>
+
+</div>
+
+
+<!-- LOW STOCK ALERT -->
+
+{% if low_stock_items %}
+
+<div class="panel low-stock-panel">
+
+    <div class="table-title">
+
+        <div>
+            <h3>⚠ Low Stock Alert</h3>
+
+            <p class="muted">
+                These items have 5 or fewer units remaining.
+            </p>
+        </div>
+
+        <span class="alert-count">
+            {{ low_stock }} item{% if low_stock != 1 %}s{% endif %}
+        </span>
+
+    </div>
+
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Remaining Stock</th>
+                <th>Status</th>
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for item in low_stock_items %}
+
+            <tr>
+
+                <td>
+                    <strong>
+                        {{ item.product_name }}
+                    </strong>
+                </td>
+
+                <td>
+                    {{ item.category }}
+                </td>
+
+                <td>
+                    <span class="low-stock-number">
+                        {{ item.quantity }}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="low-stock-status">
+                        Low Stock
+                    </span>
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% else %}
+
+<div class="panel healthy-stock-panel">
+
+    <div class="healthy-icon">
+        ✓
+    </div>
+
+    <div>
+        <h3>Inventory looks healthy</h3>
+
+        <p class="muted">
+            No products are currently below the low-stock threshold.
+        </p>
+    </div>
+
+</div>
+
+{% endif %}
+
+
+<!-- QUICK ACTIONS -->
+
+<div class="cards">
+
+    <a
+        class="action-card"
+        href="{{ url_for('employee_list') }}"
+    >
+
+        <b>♙</b>
+        <div>
+            <h3>
+                Manage Employees
+            </h3>
+            <p>
+                Add, edit, search and remove employee records.
+            </p>
+        </div>
+        <span>
+            →
+        </span>
+    </a>
+    <a
+        class="action-card"
+        href="{{ url_for('inventory_list') }}"
+    >
+        <b>▣</b>
+        <div>
+            <h3>
+                Manage Inventory
+            </h3>
+            <p>
+                Track products, quantities and prices.
+            </p>
+        </div>
+        <span>
+            →
+        </span>
+    </a>
+</div>
+{% endblock %}
