@@ -5,10 +5,10 @@ from dotenv import load_dotenv
 load_dotenv()
 app = Flask(__name__)
 # Flask secret key
-app.secret_key = os.getenv(
-    "FLASK_SECRET_KEY",
-    "dev-secret-key"
-)
+FLASK_SECRET_KEY = os.getenv("FLASK_SECRET_KEY")
+if not FLASK_SECRET_KEY:
+    raise RuntimeError("FLASK_SECRET_KEY environment variable is not set")
+app.secret_key = FLASK_SECRET_KEY
 # MySQL configuration
 DB_CONFIG = {
     "host": os.getenv("MYSQL_HOST", "127.0.0.1"),
